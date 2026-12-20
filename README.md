@@ -263,7 +263,10 @@ pnpm pack:package    # Preview the npm tarball contents
 pnpm publish:package # Publish packages/notchly to npm (after signing in)
 ```
 
-See [PUBLISHING.md](./PUBLISHING.md) for the complete npm release checklist.
+Release steps: bump `version` in `packages/notchly/package.json`, keep the
+version badge in `components/landing/hero-section.tsx` and the entry in
+`app/changelog/page.tsx` in sync, run `pnpm test:package` and
+`pnpm pack:package`, then publish with `pnpm publish:package`.
 
 ### Repository layout
 
