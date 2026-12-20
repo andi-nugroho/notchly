@@ -5,33 +5,33 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Track Notch Toast releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
+    "Track Notchly releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
   alternates: {
     canonical: "/changelog",
   },
   openGraph: {
     type: "website",
-    siteName: "Notch Toast",
+    siteName: "Notchly",
     locale: "en_US",
-    title: "Notch Toast Changelog",
+    title: "Notchly Changelog",
     description:
-      "Track Notch Toast releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
+      "Track Notchly releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
     url: "/changelog",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Notch Toast, beautiful toast notifications for React",
+        alt: "Notchly, beautiful toast notifications for React",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Notch Toast Changelog",
+    title: "Notchly Changelog",
     description:
-      "Track Notch Toast releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
-    creator: "@imsethidev",
+      "Track Notchly releases, including new toast features, installation improvements, documentation updates, and mobile experience refinements.",
+    creator: "@andinugroho",
     images: ["/og-image.png"],
   },
 }
@@ -58,8 +58,8 @@ const releases: Release[] = [
         label: "Added",
         items: [
           "A dismissible builder control to preview the close button on any toast type.",
-          "A shadcn registry wrapper for installing Notch Toast into components/ui.",
-          "A bundled AI-agent skill and the notch-toast add-skill command.",
+          "A shadcn registry wrapper for installing Notchly into components/ui.",
+          "A bundled AI-agent skill and the notchly add-skill command.",
           "Dedicated shadcn, AI-agent, and dismissible-toast documentation.",
         ],
       },
@@ -122,7 +122,7 @@ export default function ChangelogPage() {
             What&apos;s changed
           </h1>
           <p className="mt-3 max-w-xl leading-7 text-muted-foreground">
-            A concise history of improvements to Notch Toast. Unreleased notes
+            A concise history of improvements to Notchly. Unreleased notes
             describe changes included in the next package version.
           </p>
         </div>

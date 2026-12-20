@@ -11,12 +11,12 @@ const navLinks = [
 
 const socialLinks = [
   {
-    href: "https://x.com/imsethidev",
+    href: "https://x.com/",
     label: "X",
     icon: <XIcon />,
   },
   {
-    href: "https://github.com/andi-nugroho/notch-toast",
+    href: "https://github.com/andi-nugroho/notchly",
     label: "Github",
     icon: <GithubIcon />,
   },
@@ -29,7 +29,7 @@ export function Footer() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1">
             <Logo className="h-4.5" />
-            <span className="font-medium">notch-toast</span>
+            <span className="font-medium">notchly</span>
           </div>
           <div className="flex items-center">
             {socialLinks.map(({ href, label, icon }) => (
@@ -61,14 +61,14 @@ export function Footer() {
       </div>
 
       <div className="flex items-center justify-between gap-4 border-t py-4 text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} Notch Toast</p>
+        <p>&copy; {new Date().getFullYear()} Notchly</p>
 
         <p className="inline-flex items-center gap-1">
           <span>Built by</span>
           <a
             aria-label="x/twitter"
             className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground hover:underline"
-            href={"https://x.com/imsethidev"}
+            href={"https://andidelouise.id"}
             rel="noreferrer"
             target="_blank"
           >

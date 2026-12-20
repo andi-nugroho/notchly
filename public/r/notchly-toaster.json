@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notchly-toaster",
+  "type": "registry:ui",
+  "title": "Notchly Toaster",
+  "description": "A thin shadcn wrapper around notchly.",
+  "dependencies": ["notchly", "motion"],
+  "files": [
+    {
+      "path": "components/ui/notchly-toaster.tsx",
+      "content": "\"use client\"\n\nimport { NotchlyToaster, toast } from \"notchly\"\n\nexport { NotchlyToaster, toast as notchlyToast }\n\n/** @deprecated Use `NotchlyToaster` instead. */\nexport { NotchlyToaster as NotchToaster }\n\n/** @deprecated Use `notchlyToast` instead. */\nexport { toast as notchToast }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# notch-toast
+# notchly
 
 Notch-style toast notifications for React. It renders one polished dynamic
 island at a time, morphs updates in place, and supports attached or floating
@@ -7,7 +7,7 @@ top and bottom placements.
 ## Installation
 
 ```bash
-pnpm add notch-toast
+pnpm add notchly
 pnpm add motion
 ```
 
@@ -16,25 +16,25 @@ pnpm add motion
 Install a thin wrapper in `components/ui` (it installs the package and Motion):
 
 ```bash
-npx shadcn@latest add https://notch.andidelouise.id/r/notch-toaster.json
+npx shadcn@latest add https://notchly.andidelouise.id/r/notchly-toaster.json
 ```
 
-The wrapper exports `NotchToaster` and `notchToast`.
+The wrapper exports `NotchlyToaster` and `notchlyToast`.
 
 ### AI agents
 
 Install the bundled instructions for coding agents from the skills registry:
 
 ```bash
-npx skills add andi-nugroho/notch-toast
+npx skills add andi-nugroho/notchly
 ```
 
 Or install the bundled skill directly:
 
 ```bash
-npx notch-toast add-skill
-npx notch-toast add-skill --agents
-npx notch-toast add-skill --dir .cursor/skills/notch-toast
+npx notchly add-skill
+npx notchly add-skill --agents
+npx notchly add-skill --dir .cursor/skills/notchly
 ```
 
 ## Setup
@@ -42,13 +42,13 @@ npx notch-toast add-skill --dir .cursor/skills/notch-toast
 Mount one toaster near your application root.
 
 ```tsx
-import { NotchToaster } from "notch-toast"
+import { NotchlyToaster } from "notchly"
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
-      <NotchToaster />
+      <NotchlyToaster />
     </>
   )
 }
@@ -59,7 +59,7 @@ export function App({ children }: { children: React.ReactNode }) {
 ```tsx
 "use client"
 
-import { toast } from "notch-toast"
+import { toast } from "notchly"
 
 toast.success("Changes saved")
 
@@ -78,7 +78,7 @@ the active toast; reusing an ID with `toast.update()` morphs the active island
 in place.
 
 ```tsx
-<NotchToaster position="bottom-center" mode="attached" animation="fluid" />
+<NotchlyToaster position="bottom-center" mode="attached" animation="fluid" />
 ```
 
 `position` accepts `"top-center"` or `"bottom-center"`; `mode` accepts

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published version of `notch-toast`.
+Security fixes are applied to the latest published version of `notchly`.
 
 | Version | Supported |
 | --- | --- |
@@ -21,5 +21,5 @@ the maintainer will coordinate a fix and disclosure timeline with you.
 
 ## Scope
 
-This policy covers the published `notch-toast` package, its CLI, the shadcn
+This policy covers the published `notchly` package, its CLI, the shadcn
 registry entry, and the documentation site source in this repository.

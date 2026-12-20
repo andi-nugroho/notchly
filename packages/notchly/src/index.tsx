@@ -15,44 +15,59 @@ import {
   type ReactNode,
 } from "react"
 
-export type NotchToastType =
+export type NotchlyToastType =
   "default" | "success" | "error" | "warning" | "info" | "loading"
 export type NotchPosition = "top-center" | "bottom-center"
 export type NotchMode = "attached" | "floating"
 export type NotchAnimationPreset =
   "fluid" | "gooey" | "smooth" | "subtle" | "snappy"
 
-export type NotchToastAction = {
+export type NotchlyToastAction = {
   label: ReactNode
   onClick: () => void
 }
 
-export type NotchToastOptions = {
+export type NotchlyToastOptions = {
   id?: string
   duration?: number
   dismissible?: boolean
-  action?: NotchToastAction
+  action?: NotchlyToastAction
 }
 
-export type NotchToastInput = NotchToastOptions & {
+export type NotchlyToastInput = NotchlyToastOptions & {
   title: string
-  type?: NotchToastType
+  type?: NotchlyToastType
 }
 
-export type PromiseToastOptions<T> = NotchToastOptions & {
+export type PromiseToastOptions<T> = NotchlyToastOptions & {
   loading: string
   success: string | ((value: T) => string)
   error: string | ((reason: unknown) => string)
 }
 
-export type NotchToastRecord = Required<
-  Pick<NotchToastInput, "id" | "title" | "type" | "duration" | "dismissible">
+export type NotchlyToastRecord = Required<
+  Pick<NotchlyToastInput, "id" | "title" | "type" | "duration" | "dismissible">
 > &
-  Pick<NotchToastInput, "action"> & {
+  Pick<NotchlyToastInput, "action"> & {
     revision: number
   }
 
-const defaultDuration: Record<NotchToastType, number> = {
+/** @deprecated Use `NotchlyToastType` instead. */
+export type NotchToastType = NotchlyToastType
+
+/** @deprecated Use `NotchlyToastAction` instead. */
+export type NotchToastAction = NotchlyToastAction
+
+/** @deprecated Use `NotchlyToastOptions` instead. */
+export type NotchToastOptions = NotchlyToastOptions
+
+/** @deprecated Use `NotchlyToastInput` instead. */
+export type NotchToastInput = NotchlyToastInput
+
+/** @deprecated Use `NotchlyToastRecord` instead. */
+export type NotchToastRecord = NotchlyToastRecord
+
+const defaultDuration: Record<NotchlyToastType, number> = {
   default: 3600,
   success: 3600,
   info: 3600,
@@ -63,14 +78,14 @@ const defaultDuration: Record<NotchToastType, number> = {
 
 let idSeed = 0
 let revisionSeed = 0
-let activeToast: NotchToastRecord | null = null
+let activeToast: NotchlyToastRecord | null = null
 const listeners = new Set<() => void>()
 
 function emit() {
   listeners.forEach((listener) => listener())
 }
 
-function createToast(input: NotchToastInput): NotchToastRecord {
+function createToast(input: NotchlyToastInput): NotchlyToastRecord {
   const type = input.type ?? "default"
 
   return {
@@ -86,7 +101,7 @@ function createToast(input: NotchToastInput): NotchToastRecord {
   }
 }
 
-function show(input: NotchToastInput) {
+function show(input: NotchlyToastInput) {
   activeToast = createToast(input)
   emit()
   return activeToast.id
@@ -146,23 +161,23 @@ function showPromise<T>(
 }
 
 export const toast = Object.assign(
-  (title: string, options?: NotchToastOptions) =>
+  (title: string, options?: NotchlyToastOptions) =>
     show({ title, ...options, type: "default" }),
   {
-    success: (title: string, options?: NotchToastOptions) =>
+    success: (title: string, options?: NotchlyToastOptions) =>
       show({ title, ...options, type: "success" }),
-    error: (title: string, options?: NotchToastOptions) =>
+    error: (title: string, options?: NotchlyToastOptions) =>
       show({ title, ...options, type: "error" }),
-    warning: (title: string, options?: NotchToastOptions) =>
+    warning: (title: string, options?: NotchlyToastOptions) =>
       show({ title, ...options, type: "warning" }),
-    info: (title: string, options?: NotchToastOptions) =>
+    info: (title: string, options?: NotchlyToastOptions) =>
       show({ title, ...options, type: "info" }),
-    loading: (title: string, options?: NotchToastOptions) =>
+    loading: (title: string, options?: NotchlyToastOptions) =>
       show({ title, ...options, type: "loading" }),
     promise: showPromise,
     update: (
       id: string,
-      patch: Partial<Omit<NotchToastRecord, "id" | "revision">>
+      patch: Partial<Omit<NotchlyToastRecord, "id" | "revision">>
     ) => {
       if (!activeToast || activeToast.id !== id) return
       activeToast = { ...activeToast, ...patch, revision: revisionSeed++ }
@@ -237,21 +252,24 @@ function isEditableTarget(target: EventTarget | null) {
   )
 }
 
-export type NotchToasterProps = {
+export type NotchlyToasterProps = {
   position?: NotchPosition
   mode?: NotchMode
   animation?: NotchAnimationPreset
 }
 
+/** @deprecated Use `NotchlyToasterProps` instead. */
+export type NotchToasterProps = NotchlyToasterProps
+
 /**
  * The renderer for the singleton latest-toast-wins store. Mount it once per app.
  * An attached bottom toaster uses the same edge-connected notch silhouette as the top.
  */
-export function NotchToaster({
+export function NotchlyToaster({
   position = "top-center",
   mode = "attached",
   animation = "fluid",
-}: NotchToasterProps) {
+}: NotchlyToasterProps) {
   const toastState = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
   const reduceMotion = useReducedMotion()
   const isBottom = position === "bottom-center"
@@ -420,6 +438,9 @@ export function NotchToaster({
   )
 }
 
+/** @deprecated Use `NotchlyToaster` instead. */
+export const NotchToaster = NotchlyToaster
+
 function TextSlider({
   text,
   reduceMotion,
@@ -470,7 +491,7 @@ function StatusIcon({
   type,
   reduceMotion,
 }: {
-  type: NotchToastType
+  type: NotchlyToastType
   reduceMotion: boolean | null
 }) {
   if (type === "default") return null
@@ -498,7 +519,7 @@ function Icon({
   type,
   reduceMotion,
 }: {
-  type: Exclude<NotchToastType, "loading">
+  type: Exclude<NotchlyToastType, "loading">
   reduceMotion: boolean | null
 }) {
   if (type === "success") return <SuccessIcon reduceMotion={reduceMotion} />

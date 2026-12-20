@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CodeBlockTabsPkg } from "@/components/code-block/blocks/copy-with-tabs-package-manager"
 import { CopyButton } from "@/components/code-block/copy-button"
 import { DotField } from "@/components/dot-field"
-import { NotchPlayground } from "@/components/landing/notch-playground"
+import { NotchlyPlayground } from "@/components/landing/notchly-playground"
 import { IntegrationSection } from "@/components/landing/integration-section"
 import { SiteHeader } from "@/components/landing/site-header"
 import { Button } from "@/components/ui/button"
@@ -41,7 +41,7 @@ export function HeroSection() {
               states, and edge-attached or floating placement
             </p>
             <div className="mt-8 max-w-xl">
-              <CodeBlockTabsPkg command="notch-toast" type="install" />
+              <CodeBlockTabsPkg command="notchly" type="install" />
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <NoiseBackground
@@ -56,7 +56,7 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-full w-full font-medium items-center gap-2 rounded-md bg-linear-to-r from-neutral-100 via-neutral-100 to-white px-4 py-1 text-sm text-black shadow-[0px_2px_0px_0px_var(--color-neutral-50)_inset,0px_0.5px_1px_0px_var(--color-neutral-400)] transition-all duration-100 active:scale-98 lg:py-1.25 dark:from-black dark:via-black dark:to-neutral-900 dark:text-white dark:shadow-[0px_1px_0px_0px_var(--color-neutral-950)_inset,0px_1px_0px_0px_var(--color-neutral-800)]"
-                  href="https://www.npmjs.com/package/notch-toast"
+                  href="https://www.npmjs.com/package/notchly"
                 >
                   <Image src='/npm.svg' alt='npm' width={12} height={12} />
                   npm
@@ -86,7 +86,7 @@ export function HeroSection() {
           </div>
         </div>
       </section>
-      <NotchPlayground />
+      <NotchlyPlayground />
       <IntegrationSection />
     </>
   )

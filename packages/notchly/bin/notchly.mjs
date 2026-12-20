@@ -19,7 +19,7 @@ function getOption(name) {
 }
 
 function usage() {
-  console.log("Usage: notch-toast add-skill [--agents] [--dir <directory>]")
+  console.log("Usage: notchly add-skill [--agents] [--dir <directory>]")
 }
 
 if (command !== "add-skill") {
@@ -28,24 +28,24 @@ if (command !== "add-skill") {
 } else {
   const targetDirectory = resolve(
     process.cwd(),
-    getOption("--dir") ?? ".claude/skills/notch-toast"
+    getOption("--dir") ?? ".claude/skills/notchly"
   )
   const skillPath = join(targetDirectory, "SKILL.md")
 
   await mkdir(targetDirectory, { recursive: true })
   await copyFile(join(packageDirectory, "SKILL.md"), skillPath)
-  console.log(`Installed notch-toast skill at ${skillPath}`)
+  console.log(`Installed notchly skill at ${skillPath}`)
 
   if (args.includes("--agents")) {
     const agentsPath = resolve(process.cwd(), "AGENTS.md")
-    const pointer = `Read ${relative(process.cwd(), skillPath).replaceAll("\\", "/")} before using notch-toast.`
+    const pointer = `Read ${relative(process.cwd(), skillPath).replaceAll("\\", "/")} before using notchly.`
     try {
       const existing = await readFile(agentsPath, "utf8")
       if (existing.includes(pointer)) {
-        console.log("AGENTS.md already points to the notch-toast skill.")
+        console.log("AGENTS.md already points to the notchly skill.")
       } else {
         await appendFile(agentsPath, `\n${pointer}\n`)
-        console.log(`Added a notch-toast skill pointer to ${agentsPath}`)
+        console.log(`Added a notchly skill pointer to ${agentsPath}`)
       }
     } catch {
       await writeFile(agentsPath, `# Agent instructions\n\n${pointer}\n`)

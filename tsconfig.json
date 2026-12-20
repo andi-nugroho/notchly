@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "notch-toast": ["./packages/notch-toast/src/index.tsx"]
+      "notchly": ["./packages/notchly/src/index.tsx"]
     }
   },
   "include": [

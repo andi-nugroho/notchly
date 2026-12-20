@@ -14,16 +14,16 @@ import { CopyButton } from "@/components/code-block/copy-button"
 import { DotField } from "@/components/dot-field"
 import Scrubber from "@/components/smoothui/scrubber"
 import {
-  NotchToaster,
+  NotchlyToaster,
   toast,
   type NotchAnimationPreset,
   type NotchMode,
   type NotchPosition,
-  type NotchToastType,
-} from "notch-toast"
+  type NotchlyToastType,
+} from "notchly"
 import { Button } from "../ui/button"
 
-const toastTypes: NotchToastType[] = [
+const toastTypes: NotchlyToastType[] = [
   "default",
   "success",
   "error",
@@ -40,7 +40,7 @@ const animations: NotchAnimationPreset[] = [
   "snappy",
 ]
 
-const titleByType: Record<NotchToastType, string> = {
+const titleByType: Record<NotchlyToastType, string> = {
   default: "A new notification arrived",
   success: "Toast rendered successfully",
   error: "Unable to save changes",
@@ -57,11 +57,11 @@ const promiseTitles = {
   error: "Unable to sync changes",
 } as const
 
-export function NotchPlayground() {
+export function NotchlyPlayground() {
   const [position, setPosition] = useState<NotchPosition>("top-center")
   const [mode, setMode] = useState<NotchMode>("attached")
   const [animation, setAnimation] = useState<NotchAnimationPreset>("fluid")
-  const [type, setType] = useState<NotchToastType>("success")
+  const [type, setType] = useState<NotchlyToastType>("success")
   const [title, setTitle] = useState(titleByType.success)
   const [duration, setDuration] = useState(3600)
   const [dismissible, setDismissible] = useState(false)
@@ -171,7 +171,7 @@ export function NotchPlayground() {
   }
 
   const code = useMemo(() => {
-    const toaster = `<NotchToaster\n  position="${position}"\n  mode="${mode}"\n  animation="${animation}"\n/>`
+    const toaster = `<NotchlyToaster\n  position="${position}"\n  mode="${mode}"\n  animation="${animation}"\n/>`
 
     if (example !== "toast") {
       return `${toaster}\n\ntoast.promise(saveChanges(), {\n  loading: "${promiseTitles.loading}",\n  success: "${promiseTitles.success}",\n  error: "${promiseTitles.error}",\n  duration: ${duration},\n})`
@@ -197,7 +197,7 @@ export function NotchPlayground() {
           clearArea={{ x: 0.5, y: 0.5, radiusX: 0.4, radiusY: 0.62 }}
         />
       </div>
-      <NotchToaster position={position} mode={mode} animation={animation} />
+      <NotchlyToaster position={position} mode={mode} animation={animation} />
 
       <div className="mx-auto w-full max-w-5xl min-w-0 px-4 sm:px-6">
         <div className="grid min-w-0 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">

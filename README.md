@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="public/logo.svg" alt="Notch Toast Logo" width="120" height="120" />
+  <img src="public/logo.svg" alt="Notchly Logo" width="120" height="120" />
 
-# Notch Toast
+# Notchly
 
 An open-source React toast library that turns notifications into a polished, morphing notch or floating surface.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://notch.andidelouise.id)
-[![GitHub Stars](https://img.shields.io/github/stars/andi-nugroho/notch-toast?style=for-the-badge&logo=github&color=yellow)](https://github.com/andi-nugroho/notch-toast)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://notchly.andidelouise.id)
+[![GitHub Stars](https://img.shields.io/github/stars/andi-nugroho/notchly?style=for-the-badge&logo=github&color=yellow)](https://github.com/andi-nugroho/notchly)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg?style=for-the-badge)](./CODE_OF_CONDUCT.md)
 
@@ -14,7 +14,7 @@ An open-source React toast library that turns notifications into a polished, mor
 
 <!-- [Features](#features) • [Quick Start](#quick-start) • [API](#api) • [Contributing](#contributing) • [License](#license) -->
 
-<img src="public/og-image.png" alt="Notch Toast React notification preview" width="750" />
+<img src="public/og-image.png" alt="Notchly React notification preview" width="750" />
 
 ---
 
@@ -22,7 +22,7 @@ An open-source React toast library that turns notifications into a polished, mor
 
 ## Overview
 
-Notch Toast is a lightweight, client-side notification system for React. It
+Notchly is a lightweight, client-side notification system for React. It
 renders one focused toast at a time, morphs updates in place, and supports a
 notch attached to the viewport edge or a floating notification surface.
 
@@ -49,20 +49,20 @@ without a queue of competing messages.
 Install the package and its Motion peer dependency:
 
 ```bash
-npm install notch-toast motion
+npm install notchly motion
 ```
 
 ```bash
-pnpm add notch-toast motion
+pnpm add notchly motion
 ```
 
 ### Mount one toaster
 
-Mount `NotchToaster` once near the application root. It is a client component
+Mount `NotchlyToaster` once near the application root. It is a client component
 that can safely be rendered from a Next.js layout.
 
 ```tsx
-import { NotchToaster } from "notch-toast"
+import { NotchlyToaster } from "notchly"
 
 export default function RootLayout({
   children,
@@ -71,7 +71,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <NotchToaster />
+        <NotchlyToaster />
       </body>
     </html>
   )
@@ -88,7 +88,7 @@ Trigger toasts from a client component or other browser-side code:
 ```tsx
 "use client"
 
-import { toast } from "notch-toast"
+import { toast } from "notchly"
 
 export function SaveButton() {
   return (
@@ -143,7 +143,7 @@ toast.error("Could not save your changes", {
 
 ### Update or dismiss
 
-Notch Toast intentionally displays the latest notification. Reuse an ID to
+Notchly intentionally displays the latest notification. Reuse an ID to
 morph the current notification in place.
 
 ```tsx
@@ -178,7 +178,7 @@ await toast.promise(saveSettings(), {
 ### Configure the toaster
 
 ```tsx
-<NotchToaster position="bottom-center" mode="floating" animation="smooth" />
+<NotchlyToaster position="bottom-center" mode="floating" animation="smooth" />
 ```
 
 | Prop        | Values                                         | Default      |
@@ -187,7 +187,7 @@ await toast.promise(saveSettings(), {
 | `mode`      | `attached`, `floating`                         | `attached`   |
 | `animation` | `fluid`, `gooey`, `smooth`, `subtle`, `snappy` | `fluid`      |
 
-Mount exactly one `NotchToaster` per app. The component uses a singleton,
+Mount exactly one `NotchlyToaster` per app. The component uses a singleton,
 latest-toast-wins store.
 
 ## Accessibility
@@ -204,10 +204,10 @@ Install the thin local wrapper in `components/ui`. The registry handles the
 package and Motion dependency:
 
 ```bash
-npx shadcn@latest add https://notch.andidelouise.id/r/notch-toaster.json
+npx shadcn@latest add https://notchly.andidelouise.id/r/notchly-toaster.json
 ```
 
-Then mount the generated `NotchToaster` once and use `notchToast` from the
+Then mount the generated `NotchlyToaster` once and use `notchlyToast` from the
 generated component.
 
 ## AI agents and skills
@@ -215,24 +215,24 @@ generated component.
 Install the bundled agent guidance from the skills registry:
 
 ```bash
-npx skills add andi-nugroho/notch-toast
+npx skills add andi-nugroho/notchly
 ```
 
 Or install the guidance directly from the package:
 
 ```bash
-npx notch-toast add-skill
-npx notch-toast add-skill --agents
-npx notch-toast add-skill --dir .cursor/skills/notch-toast
+npx notchly add-skill
+npx notchly add-skill --agents
+npx notchly add-skill --dir .cursor/skills/notchly
 ```
 
-The full guidance is available at [agents.md](https://notch.andidelouise.id/agents.md).
+The full guidance is available at [agents.md](https://notchly.andidelouise.id/agents.md).
 
 ## Documentation and support
 
-- [Documentation](https://notch.andidelouise.id/docs)
-- [Changelog](https://notch.andidelouise.id/changelog)
-- [Report a bug or request a feature](https://github.com/andi-nugroho/notch-toast/issues)
+- [Documentation](https://notchly.andidelouise.id/docs)
+- [Changelog](https://notchly.andidelouise.id/changelog)
+- [Report a bug or request a feature](https://github.com/andi-nugroho/notchly/issues)
 - [Security policy](./SECURITY.md)
 
 ## Development
@@ -245,8 +245,8 @@ The full guidance is available at [agents.md](https://notch.andidelouise.id/agen
 ### Run the project
 
 ```bash
-git clone https://github.com/andi-nugroho/notch-toast.git
-cd notch-toast
+git clone https://github.com/andi-nugroho/notchly.git
+cd notchly
 pnpm install
 pnpm dev
 ```
@@ -259,8 +259,8 @@ pnpm lint            # Run ESLint
 pnpm test            # Run package unit tests
 pnpm test:package    # Run unit and consumer smoke tests
 pnpm build           # Create the production site build
-pnpm --filter ./packages/notch-toast run build
-pnpm --filter ./packages/notch-toast run pack:check
+pnpm --filter ./packages/notchly run build
+pnpm --filter ./packages/notchly run pack:check
 ```
 
 ### Repository layout
@@ -268,8 +268,8 @@ pnpm --filter ./packages/notch-toast run pack:check
 ```text
 app/                         Next.js marketing site, documentation, and metadata
 components/                  Site components and UI primitives
-packages/notch-toast/        Published React package, tests, CLI, and skill
-public/r/notch-toaster.json  shadcn registry entry
+packages/notchly/        Published React package, tests, CLI, and skill
+public/r/notchly-toaster.json  shadcn registry entry
 tests/                       Shared test configuration
 ```
 
@@ -281,13 +281,13 @@ Please also follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ### Fork workflow
 
-1. Fork [andi-nugroho/notch-toast](https://github.com/andi-nugroho/notch-toast) on GitHub.
+1. Fork [andi-nugroho/notchly](https://github.com/andi-nugroho/notchly) on GitHub.
 2. Clone your fork and configure the canonical repository as `upstream`:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/notch-toast.git
-   cd notch-toast
-   git remote add upstream https://github.com/andi-nugroho/notch-toast.git
+   git clone https://github.com/YOUR-USERNAME/notchly.git
+   cd notchly
+   git remote add upstream https://github.com/andi-nugroho/notchly.git
    git fetch upstream
    ```
 

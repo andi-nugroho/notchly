@@ -2,32 +2,32 @@
 
 import { useCallback, useEffect, useReducer } from "react"
 
-export type NotchToastKind = "success" | "error" | "info" | "loading"
+export type NotchlyToastKind = "success" | "error" | "info" | "loading"
 
-export type NotchToast = {
+export type NotchlyToast = {
   id: string
-  kind: NotchToastKind
+  kind: NotchlyToastKind
   title: string
   duration?: number
 }
 
-type NotchToastState = {
-  active: NotchToast | null
+type NotchlyToastState = {
+  active: NotchlyToast | null
 }
 
-type NotchToastAction =
-  | { type: "enqueue"; toast: NotchToast }
+type NotchlyToastAction =
+  | { type: "enqueue"; toast: NotchlyToast }
   | { type: "dismiss"; id?: string }
-  | { type: "update"; id: string; patch: Partial<Omit<NotchToast, "id">> }
+  | { type: "update"; id: string; patch: Partial<Omit<NotchlyToast, "id">> }
 
-const defaultDuration: Record<NotchToastKind, number> = {
+const defaultDuration: Record<NotchlyToastKind, number> = {
   success: 3600,
   info: 3600,
   loading: 0,
   error: 0,
 }
 
-function normalizeToast(toast: NotchToast): NotchToast {
+function normalizeToast(toast: NotchlyToast): NotchlyToast {
   return {
     ...toast,
     duration: toast.duration ?? defaultDuration[toast.kind],
@@ -35,9 +35,9 @@ function normalizeToast(toast: NotchToast): NotchToast {
 }
 
 function reducer(
-  state: NotchToastState,
-  action: NotchToastAction
-): NotchToastState {
+  state: NotchlyToastState,
+  action: NotchlyToastAction
+): NotchlyToastState {
   switch (action.type) {
     case "enqueue": {
       const toast = normalizeToast(action.toast)
@@ -61,7 +61,7 @@ function reducer(
   }
 }
 
-export function useNotchToastDemo() {
+export function useNotchlyToastDemo() {
   const [state, dispatch] = useReducer(reducer, { active: null })
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export function useNotchToastDemo() {
     return () => window.clearTimeout(timeout)
   }, [state.active])
 
-  const show = useCallback((toast: NotchToast) => {
+  const show = useCallback((toast: NotchlyToast) => {
     dispatch({ type: "enqueue", toast })
   }, [])
 
@@ -88,7 +88,7 @@ export function useNotchToastDemo() {
   }, [])
 
   const update = useCallback(
-    (id: string, patch: Partial<Omit<NotchToast, "id">>) => {
+    (id: string, patch: Partial<Omit<NotchlyToast, "id">>) => {
       dispatch({ type: "update", id, patch })
     },
     []

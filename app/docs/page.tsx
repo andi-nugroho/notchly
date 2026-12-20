@@ -17,33 +17,33 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Documentation",
   description:
-    "Install and use Notch Toast, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
+    "Install and use Notchly, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
   alternates: {
     canonical: "/docs",
   },
   openGraph: {
     type: "website",
-    siteName: "Notch Toast",
+    siteName: "Notchly",
     locale: "en_US",
-    title: "Notch Toast Documentation",
+    title: "Notchly Documentation",
     description:
-      "Install and use Notch Toast, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
+      "Install and use Notchly, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
     url: "/docs",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Notch Toast, beautiful toast notifications for React",
+        alt: "Notchly, beautiful toast notifications for React",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Notch Toast Documentation",
+    title: "Notchly Documentation",
     description:
-      "Install and use Notch Toast, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
-    creator: "@imsethidev",
+      "Install and use Notchly, the open-source React toast library with notch, floating, promise, and dismissible notification support.",
+    creator: "@andinugroho",
     images: ["/og-image.png"],
   },
 }
@@ -104,7 +104,7 @@ function SectionHeading({
 }
 
 const setup = `// app/layout.tsx
-import { NotchToaster } from "notch-toast"
+import { NotchlyToaster } from "notchly"
 
 export default function RootLayout({
   children,
@@ -113,7 +113,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <NotchToaster />
+        <NotchlyToaster />
       </body>
     </html>
   )
@@ -121,7 +121,7 @@ export default function RootLayout({
 
 const firstToast = `"use client"
 
-import { toast } from "notch-toast"
+import { toast } from "notchly"
 
 export function SaveButton() {
   return (
@@ -133,34 +133,34 @@ const shadcnInstall = `npx shadcn@latest add ${REGISTRY_URL}`
 
 const shadcnUsage = [
   "// app/layout.tsx",
-  'import { NotchToaster } from "@/components/ui/notch-toaster"',
+  'import { NotchlyToaster } from "@/components/ui/notchly-toaster"',
   "",
   "export default function RootLayout({ children }: { children: React.ReactNode }) {",
   "  return (",
   '    <html lang="en">',
   "      <body>",
   "        {children}",
-  "        <NotchToaster />",
+  "        <NotchlyToaster />",
   "      </body>",
   "    </html>",
   "  )",
   "}",
   "",
   "// In a client component",
-  'import { notchToast } from "@/components/ui/notch-toaster"',
+  'import { notchlyToast } from "@/components/ui/notchly-toaster"',
   "",
-  'notchToast.success("Saved!")',
+  'notchlyToast.success("Saved!")',
 ].join("\n")
 
-const skillsInstall = "npx skills add andi-nugroho/notch-toast"
+const skillsInstall = "npx skills add andi-nugroho/notchly"
 
 const directSkillInstall = [
-  "npx notch-toast add-skill            # -> .claude/skills/notch-toast/SKILL.md",
-  "npx notch-toast add-skill --agents   # also adds an AGENTS.md pointer",
-  "npx notch-toast add-skill --dir .cursor/skills/notch-toast",
+  "npx notchly add-skill            # -> .claude/skills/notchly/SKILL.md",
+  "npx notchly add-skill --agents   # also adds an AGENTS.md pointer",
+  "npx notchly add-skill --dir .cursor/skills/notchly",
 ].join("\n")
 
-const toastMethods = `import { toast } from "notch-toast"
+const toastMethods = `import { toast } from "notchly"
 
 toast("A new notification arrived")
 toast.success("Changes saved")
@@ -230,7 +230,7 @@ try {
 toast.dismiss(id) // dismiss this toast
 toast.dismiss() // dismiss the active toast`
 
-const configuredToaster = `<NotchToaster
+const configuredToaster = `<NotchlyToaster
   position="bottom-center"
   mode="floating"
   animation="smooth"
@@ -267,13 +267,13 @@ export default function DocsPage() {
                 Add the package, mount one global toaster, then trigger it from
                 any client component.
               </SectionHeading>
-              <CodeBlockTabsPkg command="notch-toast" type="install" />
+              <CodeBlockTabsPkg command="notchly" type="install" />
               <div className="space-y-4 rounded-xl border border-border bg-muted/20 p-5">
                 <p className="text-sm leading-6 text-muted-foreground">
                   <span className="font-medium text-foreground">
                     Motion dependency.
                   </span>{" "}
-                  Notch Toast uses Motion for its transitions. Install it once
+                  Notchly uses Motion for its transitions. Install it once
                   alongside the package.
                 </p>
                 <CodeBlockTabsPkg command="motion" type="install" />
@@ -291,7 +291,7 @@ export default function DocsPage() {
                 eyebrow="02) shadcn/ui"
                 title="Install a local wrapper"
               >
-                Add Notch Toast through the shadcn registry with one command. It
+                Add Notchly through the shadcn registry with one command. It
                 creates a thin wrapper in{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">
                   components/ui
@@ -306,8 +306,8 @@ export default function DocsPage() {
               </DocumentationCodeBlock>
               <p className="rounded-xl border border-border bg-muted/25 p-4 text-sm leading-6 text-muted-foreground">
                 The generated component is intentionally a small local wrapper.
-                Keep one <code>NotchToaster</code> mounted in your layout and
-                call <code>notchToast</code> from client components.
+                Keep one <code>NotchlyToaster</code> mounted in your layout and
+                call <code>notchlyToast</code> from client components.
               </p>
             </section>
 
