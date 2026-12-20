@@ -297,7 +297,7 @@ Please also follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 ## License
 
 Distributed under the [MIT License](./LICENSE). Copyright © 2026
-notch-toast contributors.
+Andi Nugroho.
 
 ## Author
 
