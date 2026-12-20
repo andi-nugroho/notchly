@@ -3,10 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { TextMorph } from "./text-morph"
-import type { NotchToast, NotchToastKind } from "./use-notch-toast-demo"
+import type { NotchlyToast, NotchlyToastKind } from "./use-notchly-demo"
 
-type NotchToastDemoProps = {
-  toast: NotchToast | null
+type NotchlyToastDemoProps = {
+  toast: NotchlyToast | null
   onDismiss: (id: string) => void
   onRetry: (id: string) => void
 }
@@ -22,11 +22,11 @@ const shellSpring = {
 
 const contentReveal = { duration: 0.28, ease: easeOut } as const
 
-export function NotchToastDemo({
+export function NotchlyToastDemo({
   toast,
   onDismiss,
   onRetry,
-}: NotchToastDemoProps) {
+}: NotchlyToastDemoProps) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
@@ -110,7 +110,7 @@ function StatusIcon({
   kind,
   reduceMotion,
 }: {
-  kind: NotchToastKind
+  kind: NotchlyToastKind
   reduceMotion: boolean | null
 }) {
   return (
@@ -179,7 +179,7 @@ function Spinner({ reduceMotion }: { reduceMotion: boolean | null }) {
   )
 }
 
-function Icon({ kind }: { kind: Exclude<NotchToastKind, "loading"> }) {
+function Icon({ kind }: { kind: Exclude<NotchlyToastKind, "loading"> }) {
   if (kind === "error")
     return <span className="text-[11px] leading-none">!</span>
   if (kind === "info")

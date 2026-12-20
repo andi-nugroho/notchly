@@ -17,7 +17,7 @@
 
 # production
 /build
-/packages/notch-toast/dist
+/packages/notchly/dist
 
 # misc
 .DS_Store

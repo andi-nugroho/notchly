@@ -41,12 +41,12 @@ vi.mock("motion/react", async () => {
   }
 })
 
-import { NotchToaster, toast } from "./index"
+import { NotchlyToaster, NotchToaster, toast } from "./index"
 
 function renderToaster(
-  props: Partial<React.ComponentProps<typeof NotchToaster>> = {}
+  props: Partial<React.ComponentProps<typeof NotchlyToaster>> = {}
 ) {
-  return render(<NotchToaster {...props} />)
+  return render(<NotchlyToaster {...props} />)
 }
 
 function deferred<T>() {
@@ -68,7 +68,7 @@ function emitToast<T>(callback: () => T) {
   return result
 }
 
-describe("notch-toast", () => {
+describe("notchly", () => {
   beforeEach(() => {
     toast.dismiss()
     vi.useRealTimers()
@@ -237,7 +237,7 @@ describe("notch-toast", () => {
       container.querySelector<HTMLElement>(".nt-shell")?.style.transform
     ).toBe("")
 
-    rerender(<NotchToaster position="top-center" mode="floating" />)
+    rerender(<NotchlyToaster position="top-center" mode="floating" />)
 
     expect(container.querySelector(".nt-root")?.classList).toContain(
       "nt-top-center"
@@ -245,5 +245,9 @@ describe("notch-toast", () => {
     expect(container.querySelector(".nt-root")?.classList).toContain(
       "nt-floating"
     )
+  })
+
+  it("keeps the deprecated NotchToaster alias for compatibility", () => {
+    expect(NotchToaster).toBe(NotchlyToaster)
   })
 })

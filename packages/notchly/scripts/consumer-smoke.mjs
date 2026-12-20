@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 
 const packageDirectory = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const temporaryDirectory = await mkdtemp(
-  join(tmpdir(), "notch-toast-consumer-")
+  join(tmpdir(), "notchly-consumer-")
 )
 const pnpmEntry = process.env.npm_execpath
 
@@ -39,12 +39,12 @@ try {
     join(temporaryDirectory, "package.json"),
     JSON.stringify(
       {
-        name: "notch-toast-consumer-smoke",
+        name: "notchly-consumer-smoke",
         private: true,
         type: "module",
         dependencies: {
           motion: "^14.4.0",
-          "notch-toast": `file:${tarballPath.replaceAll("\\", "/")}`,
+          "notchly": `file:${tarballPath.replaceAll("\\", "/")}`,
           react: "^19.3.0",
           "react-dom": "^19.3.0",
         },
@@ -79,7 +79,7 @@ try {
 
   await writeFile(
     join(temporaryDirectory, "src", "app.tsx"),
-    `import { NotchToaster, toast } from "notch-toast"\n\nexport function App() {\n  toast.success("Ready")\n  return <NotchToaster position="bottom-center" mode="attached" />\n}\n`
+    `import { NotchlyToaster, toast } from "notchly"\n\nexport function App() {\n  toast.success("Ready")\n  return <NotchlyToaster position="bottom-center" mode="attached" />\n}\n`
   )
 
   run(["install", "--ignore-workspace"], temporaryDirectory)

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement for Notch Toast
+about: Suggest an improvement for Notchly
 title: "feature: "
 labels: enhancement
 ---

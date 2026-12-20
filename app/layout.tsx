@@ -7,20 +7,20 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-const siteTitle = "Notch Toast - Beautiful React Toast Notifications"
+const siteTitle = "Notchly - Beautiful React Toast Notifications"
 const siteDescription =
-  "Notch Toast is an open-source React toast library with smooth morphing, promise states, and elegant notch or floating notifications for modern web apps."
+  "Notchly is an open-source React toast library with smooth morphing, promise states, and elegant notch or floating notifications for modern web apps."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: siteTitle,
-    template: "%s | Notch Toast",
+    template: "%s | Notchly",
   },
   description: siteDescription,
-  applicationName: "Notch Toast",
+  applicationName: "Notchly",
   keywords: [
-    "Notch Toast",
+    "Notchly",
     "React toast",
     "toast notifications",
     "React notifications",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Notch Toast",
+    siteName: "Notchly",
     title: siteTitle,
     description: siteDescription,
     locale: "en_US",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Notch Toast, beautiful toast notifications for React",
+        alt: "Notchly, beautiful toast notifications for React",
       },
     ],
   },
@@ -63,11 +63,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    creator: "@imsethidev",
+    creator: "@andinugroho",
     images: [
       {
         url: "/og-image.png",
-        alt: "Notch Toast, beautiful toast notifications for React",
+        alt: "Notchly, beautiful toast notifications for React",
       },
     ],
   },
@@ -95,10 +95,10 @@ export const viewport: Viewport = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  name: "Notch Toast",
+  name: "Notchly",
   description: siteDescription,
   url: SITE_URL,
-  codeRepository: "https://github.com/andi-nugroho/notch-toast",
+  codeRepository: "https://github.com/andi-nugroho/notchly",
   license: "https://opensource.org/license/mit/",
   programmingLanguage: ["TypeScript", "React"],
   runtimePlatform: "React",
@@ -106,7 +106,7 @@ const structuredData = {
     "@type": "Person",
     name: "Andi Nugroho",
     url: "andidelouise.id",
-    sameAs: ["https://x.com/imsethidev"],
+    sameAs: ["https://x.com/"],
   },
 }
 

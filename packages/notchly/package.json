@@ -1,8 +1,9 @@
 {
-  "name": "notch-toast",
+  "name": "notchly",
   "version": "0.2.0",
   "description": "Notch-style toast notifications for React.",
   "keywords": [
+    "notchly",
     "react",
     "toast",
     "notification",
@@ -10,7 +11,7 @@
     "motion"
   ],
   "license": "MIT",
-  "homepage": "https://notch.andidelouise.id/",
+  "homepage": "https://notchly.andidelouise.id/",
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +25,7 @@
     "SKILL.md"
   ],
   "bin": {
-    "notch-toast": "bin/notch-toast.mjs"
+    "notchly": "bin/notchly.mjs"
   },
   "exports": {
     ".": {
@@ -36,7 +37,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepack": "pnpm run build",
-    "pack:check": "pnpm pack --dry-run",
+    "pack:check": "npm pack --dry-run",
     "test": "vitest run --config vitest.config.ts",
     "test:consumer": "node scripts/consumer-smoke.mjs"
   },
@@ -45,11 +46,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/andi-nugroho/notch-toast.git",
-    "directory": "packages/notch-toast"
+    "url": "git+https://github.com/andi-nugroho/notchly.git",
+    "directory": "packages/notchly"
   },
   "bugs": {
-    "url": "https://github.com/andi-nugroho/notch-toast/issues"
+    "url": "https://github.com/andi-nugroho/notchly/issues"
   },
   "peerDependencies": {
     "motion": ">=12.0.0 <15.0.0",

@@ -1,6 +1,6 @@
-# Contributing to Notch Toast
+# Contributing to Notchly
 
-Thank you for improving Notch Toast. Contributions to the React package, the
+Thank you for improving Notchly. Contributions to the React package, the
 documentation site, tests, examples, and developer guidance are welcome.
 
 Please read and follow the [Code of Conduct](./CODE_OF_CONDUCT.md) in all
@@ -8,7 +8,7 @@ project spaces.
 
 ## Before you start
 
-- Search existing [issues](https://github.com/andi-nugroho/notch-toast/issues) and
+- Search existing [issues](https://github.com/andi-nugroho/notchly/issues) and
   pull requests to avoid duplicate work.
 - Open an issue before beginning a large feature, API change, or visual redesign
   so the direction can be agreed on first.
@@ -20,8 +20,8 @@ project spaces.
 You need Node.js 20+ and pnpm 9+.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/notch-toast.git
-cd notch-toast
+git clone https://github.com/YOUR-USERNAME/notchly.git
+cd notchly
 pnpm install
 pnpm dev
 ```
@@ -31,7 +31,7 @@ pnpm dev
 Configure the original repository once after cloning:
 
 ```bash
-git remote add upstream https://github.com/andi-nugroho/notch-toast.git
+git remote add upstream https://github.com/andi-nugroho/notchly.git
 git fetch upstream
 ```
 
@@ -72,8 +72,8 @@ pnpm build
 For package-only work, these commands are also useful:
 
 ```bash
-pnpm --filter ./packages/notch-toast run build
-pnpm --filter ./packages/notch-toast run pack:check
+pnpm --filter ./packages/notchly run build
+pnpm --filter ./packages/notchly run pack:check
 ```
 
 `test:package` runs the library tests and a consumer smoke test. `pack:check`
@@ -85,7 +85,7 @@ shows the files that would be published to npm.
   has been explicitly discussed.
 - Format changed TypeScript and TSX files with Prettier.
 - Prefer accessible native controls and retain keyboard/reduced-motion support.
-- Do not add a second mounted `NotchToaster`; it is intentionally a singleton.
+- Do not add a second mounted `NotchlyToaster`; it is intentionally a singleton.
 - Keep dependencies minimal, especially in the published package.
 - Do not commit generated output, local `.env` files, or unrelated formatting
   changes.

@@ -1,22 +1,22 @@
-# Notch Toast
+# Notchly
 
 > An open-source React toast library with smooth notch and floating notifications.
 
-- Website: https://notch.andidelouise.id
-- Documentation: https://notch.andidelouise.id/docs
-- Changelog: https://notch.andidelouise.id/changelog
-- Package: https://www.npmjs.com/package/notch-toast
-- Source: https://github.com/andi-nugroho/notch-toast
+- Website: https://notchly.andidelouise.id
+- Documentation: https://notchly.andidelouise.id/docs
+- Changelog: https://notchly.andidelouise.id/changelog
+- Package: https://www.npmjs.com/package/notchly
+- Source: https://github.com/andi-nugroho/notchly
 - Author: Andi Nugroho (andidelouise.id)
 
 ## Installation
 
 ```bash
-npm install notch-toast motion
+npm install notchly motion
 ```
 
-Mount `NotchToaster` once in the application layout, import `notch-toast/styles.css`, and call `notchToast.success`, `notchToast.error`, `notchToast.loading`, `notchToast.promise`, or `notchToast.message` from client components.
+Mount `NotchlyToaster` once in the application layout, then call `toast()`, `toast.success()`, `toast.error()`, `toast.warning()`, `toast.info()`, `toast.loading()`, or `toast.promise()` from client components. The package injects its own styles, so no stylesheet import is required. The shadcn wrapper re-exports the same API as `NotchlyToaster` and `notchlyToast`.
 
 ## More guidance
 
-Read https://notch.andidelouise.id/agents.md for coding-agent installation and usage guidance. The shadcn registry component is available at https://notch.andidelouise.id/r/notch-toaster.json.
+Read https://notchly.andidelouise.id/agents.md for coding-agent installation and usage guidance. The shadcn registry component is available at https://notchly.andidelouise.id/r/notchly-toaster.json.

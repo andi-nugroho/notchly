@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { AGENTS_PROMPT } from "@/lib/agents"
 import { ThemeToggle } from "../ui/theme-toggle"
 
-const BRAND = "notch-toast"
+const BRAND = "notchly"
 
 export function SiteHeader({ sticky = false }: { sticky?: boolean }) {
   return (
@@ -53,7 +53,7 @@ export function SiteHeader({ sticky = false }: { sticky?: boolean }) {
             </Link>
           </Button>
           <Button asChild size="sm">
-            <Link href="https://github.com/andi-nugroho/notch-toast"
+            <Link href="https://github.com/andi-nugroho/notchly"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub">

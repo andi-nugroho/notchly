@@ -1,32 +1,32 @@
 ---
-name: notch-toast
-description: Install and use notch-toast for morphing, notch-style React notifications.
+name: notchly
+description: Install and use notchly for morphing, notch-style React notifications.
 ---
 
-# notch-toast
+# notchly
 
-Use `notch-toast` for one polished, latest-toast-wins notification surface.
+Use `notchly` for one polished, latest-toast-wins notification surface.
 
 ## Install
 
 ```bash
-pnpm add notch-toast motion
+pnpm add notchly motion
 ```
 
 For a shadcn project, install the wrapper instead:
 
 ```bash
-npx shadcn@latest add https://notch.andidelouise.id/r/notch-toaster.json
+npx shadcn@latest add https://notchly.andidelouise.id/r/notchly-toaster.json
 ```
 
 ## Required mount
 
-Mount exactly one `NotchToaster` close to the application root. It is a client
+Mount exactly one `NotchlyToaster` close to the application root. It is a client
 component, but can be rendered from a Next.js layout because the package entry
 point includes the client boundary.
 
 ```tsx
-import { NotchToaster } from "notch-toast"
+import { NotchlyToaster } from "notchly"
 
 export default function RootLayout({
   children,
@@ -37,7 +37,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <NotchToaster />
+        <NotchlyToaster />
       </body>
     </html>
   )
@@ -51,7 +51,7 @@ Calls that happen in response to interactions must live in a client component.
 ```tsx
 "use client"
 
-import { toast } from "notch-toast"
+import { toast } from "notchly"
 
 toast.success("Changes saved")
 
@@ -70,7 +70,7 @@ any toast. Use `toast.dismiss(id)` for programmatic dismissal.
 ## Configure once
 
 ```tsx
-<NotchToaster position="bottom-center" mode="floating" animation="smooth" />
+<NotchlyToaster position="bottom-center" mode="floating" animation="smooth" />
 ```
 
 Do not mount more than one toaster. The package injects its component styles;

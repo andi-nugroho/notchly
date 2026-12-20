@@ -10,10 +10,10 @@ import { CopyButton } from "@/components/code-block/copy-button"
 import { REGISTRY_URL } from "@/lib/site"
 
 const shadcnCommand = `npx shadcn@latest add ${REGISTRY_URL}`
-const skillsCommand = "npx skills add andi-nugroho/notch-toast"
-const directSkillCommand = `npx notch-toast add-skill            # -> .claude/skills/notch-toast/SKILL.md
-npx notch-toast add-skill --agents   # also adds an AGENTS.md pointer
-npx notch-toast add-skill --dir .cursor/skills/notch-toast`
+const skillsCommand = "npx skills add andi-nugroho/notchly"
+const directSkillCommand = `npx notchly add-skill            # -> .claude/skills/notchly/SKILL.md
+npx notchly add-skill --agents   # also adds an AGENTS.md pointer
+npx notchly add-skill --dir .cursor/skills/notchly`
 
 function CommandBlock({ command }: { command: string }) {
   return (
@@ -48,14 +48,14 @@ export function IntegrationSection() {
             <h2 className="text-2xl font-medium tracking-tight">shadcn/ui</h2>
             <p className="mt-3 max-w-lg leading-7 text-muted-foreground">
               Add a thin, local wrapper in <code>components/ui</code> with one
-              command. It installs <code>notch-toast</code> and Motion while
+              command. It installs <code>notchly</code> and Motion while
               keeping your app&apos;s public API in your own source tree.
             </p>
           </div>
           <CommandBlock command={shadcnCommand} />
           <p className="text-sm leading-6 text-muted-foreground">
-            Import <code>NotchToaster</code> and <code>notchToast</code> from
-            <code> @/components/ui/notch-toaster</code>, mount one toaster in
+            Import <code>NotchlyToaster</code> and <code>notchlyToast</code> from
+            <code> @/components/ui/notchly-toaster</code>, mount one toaster in
             your layout, and trigger it from client components.
           </p>
         </section>

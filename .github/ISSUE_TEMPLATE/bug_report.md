@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report unexpected behavior in Notch Toast
+about: Report unexpected behavior in Notchly
 title: "bug: "
 labels: bug
 ---
@@ -19,7 +19,7 @@ labels: bug
 
 ## Environment
 
-- notch-toast version:
+- notchly version:
 - React version:
 - Browser and version:
 - Operating system:

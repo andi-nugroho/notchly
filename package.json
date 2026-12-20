@@ -1,5 +1,5 @@
 {
-  "name": "notch-toast-site",
+  "name": "notchly-site",
   "version": "0.0.1",
   "type": "module",
   "private": true,
@@ -11,7 +11,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:package": "pnpm --filter ./packages/notch-toast run test && pnpm --filter ./packages/notch-toast run test:consumer"
+    "test:package": "pnpm --filter ./packages/notchly run test && pnpm --filter ./packages/notchly run test:consumer"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
