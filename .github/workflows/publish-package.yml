@@ -1,0 +1,69 @@
+name: Publish notchly to npm
+
+on:
+  push:
+    tags:
+      - "notchly-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-notchly
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, typecheck, and test the package
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test:package
+
+      - name: Verify the npm tarball contents
+        run: pnpm pack:package
+
+      - name: Check whether this version is already published
+        id: published
+        working-directory: packages/notchly
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "notchly@$version" version >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "notchly@$version is already on npm; skipping the publish step."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "notchly@$version is not published yet; it will be uploaded."
+          fi
+
+      - name: Publish to npm
+        if: steps.published.outputs.skip == 'false'
+        working-directory: packages/notchly
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Report skipped publish
+        if: steps.published.outputs.skip == 'true'
+        run: echo "notchly@${{ steps.published.outputs.version }} was already published; nothing to do."

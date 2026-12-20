@@ -51,7 +51,7 @@ type Release = {
 const releases: Release[] = [
   {
     version: "0.2.0",
-    status: "Unreleased",
+    status: "Latest release",
     summary: "Dismissible controls, installation paths, and clearer guidance.",
     changes: [
       {
@@ -122,8 +122,7 @@ export default function ChangelogPage() {
             What&apos;s changed
           </h1>
           <p className="mt-3 max-w-xl leading-7 text-muted-foreground">
-            A concise history of improvements to Notchly. Unreleased notes
-            describe changes included in the next package version.
+            A concise history of improvements to Notchly.
           </p>
         </div>
 
