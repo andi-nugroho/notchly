@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     "Motion React",
     "open source React library",
   ],
-  authors: [{ name: "Dev Sethi", url: "https://devsethi.site" }],
-  creator: "Dev Sethi",
-  publisher: "Dev Sethi",
+  authors: [{ name: "Andi Nugroho", url: "andidelouise.id" }],
+  creator: "Andi Nugroho",
+  publisher: "Andi Nugroho",
   alternates: {
     canonical: "/",
     languages: {
@@ -98,14 +98,14 @@ const structuredData = {
   name: "Notch Toast",
   description: siteDescription,
   url: SITE_URL,
-  codeRepository: "https://github.com/Devsethi3/notch-toast",
+  codeRepository: "https://github.com/andi-nugroho/notch-toast",
   license: "https://opensource.org/license/mit/",
   programmingLanguage: ["TypeScript", "React"],
   runtimePlatform: "React",
   author: {
     "@type": "Person",
-    name: "Dev Sethi",
-    url: "https://devsethi.site",
+    name: "Andi Nugroho",
+    url: "andidelouise.id",
     sameAs: ["https://x.com/imsethidev"],
   },
 }

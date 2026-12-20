@@ -16,7 +16,7 @@ pnpm add motion
 Install a thin wrapper in `components/ui` (it installs the package and Motion):
 
 ```bash
-npx shadcn@latest add https://notch.devsethi.me/r/notch-toaster.json
+npx shadcn@latest add https://notch.andidelouise.id/r/notch-toaster.json
 ```
 
 The wrapper exports `NotchToaster` and `notchToast`.
@@ -26,7 +26,7 @@ The wrapper exports `NotchToaster` and `notchToast`.
 Install the bundled instructions for coding agents from the skills registry:
 
 ```bash
-npx skills add Devsethi3/notch-toast
+npx skills add andi-nugroho/notch-toast
 ```
 
 Or install the bundled skill directly:
