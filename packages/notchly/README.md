@@ -7,8 +7,7 @@ top and bottom placements.
 ## Installation
 
 ```bash
-pnpm add notchly
-pnpm add motion
+pnpm add notchly motion
 ```
 
 ### shadcn/ui

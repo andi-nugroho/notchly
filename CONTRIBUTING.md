@@ -76,8 +76,9 @@ pnpm --filter ./packages/notchly run build
 pnpm --filter ./packages/notchly run pack:check
 ```
 
-`test:package` runs the library tests and a consumer smoke test. `pack:check`
-shows the files that would be published to npm.
+`test:package` runs the library tests and a consumer smoke test. `pack:package`
+shows the files that would be published to npm. See
+[PUBLISHING.md](./PUBLISHING.md) before cutting a release.
 
 ## Code guidelines
 
