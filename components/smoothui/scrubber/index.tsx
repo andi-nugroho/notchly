@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 
 export interface ScrubberProps {
   /** Additional CSS classes */
@@ -33,6 +33,19 @@ const clamp = (val: number, min: number, max: number) =>
 const roundToStep = (val: number, step: number, min: number) =>
   Math.round((val - min) / step) * step + min;
 
+const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
+
+const subscribeHoverDevice = (onStoreChange: () => void) => {
+  const mediaQuery = window.matchMedia(HOVER_MEDIA_QUERY);
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => mediaQuery.removeEventListener("change", onStoreChange);
+};
+
+const getHoverDeviceSnapshot = () =>
+  window.matchMedia(HOVER_MEDIA_QUERY).matches;
+
+const getHoverDeviceServerSnapshot = () => false;
+
 const Scrubber = ({
   label = "Value",
   value: controlledValue,
@@ -50,21 +63,17 @@ const Scrubber = ({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const [isHoverDevice, setIsHoverDevice] = useState(false);
+  const isHoverDevice = useSyncExternalStore(
+    subscribeHoverDevice,
+    getHoverDeviceSnapshot,
+    getHoverDeviceServerSnapshot
+  );
 
   const isControlled = controlledValue !== undefined;
   const value = isControlled ? controlledValue : internalValue;
   const range = max - min;
   const percentage = range > 0 ? ((value - min) / range) * 100 : 0;
   const isActive = isDragging || (isHoverDevice && isHovering);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverDevice(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsHoverDevice(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   const setValue = useCallback(
     (newValue: number) => {
