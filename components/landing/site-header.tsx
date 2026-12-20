@@ -53,7 +53,7 @@ export function SiteHeader({ sticky = false }: { sticky?: boolean }) {
             </Link>
           </Button>
           <Button asChild size="sm">
-            <Link href="https://github.com/Devsethi3/notch-toast"
+            <Link href="https://github.com/andi-nugroho/notch-toast"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub">

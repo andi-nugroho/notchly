@@ -5,8 +5,8 @@
 
 An open-source React toast library that turns notifications into a polished, morphing notch or floating surface.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://notch.devsethi.me)
-[![GitHub Stars](https://img.shields.io/github/stars/Devsethi3/notch-toast?style=for-the-badge&logo=github&color=yellow)](https://github.com/Devsethi3/notch-toast)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://notch.andidelouise.id)
+[![GitHub Stars](https://img.shields.io/github/stars/andi-nugroho/notch-toast?style=for-the-badge&logo=github&color=yellow)](https://github.com/andi-nugroho/notch-toast)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg?style=for-the-badge)](./CODE_OF_CONDUCT.md)
 
@@ -204,7 +204,7 @@ Install the thin local wrapper in `components/ui`. The registry handles the
 package and Motion dependency:
 
 ```bash
-npx shadcn@latest add https://notch.devsethi.me/r/notch-toaster.json
+npx shadcn@latest add https://notch.andidelouise.id/r/notch-toaster.json
 ```
 
 Then mount the generated `NotchToaster` once and use `notchToast` from the
@@ -215,7 +215,7 @@ generated component.
 Install the bundled agent guidance from the skills registry:
 
 ```bash
-npx skills add Devsethi3/notch-toast
+npx skills add andi-nugroho/notch-toast
 ```
 
 Or install the guidance directly from the package:
@@ -226,13 +226,13 @@ npx notch-toast add-skill --agents
 npx notch-toast add-skill --dir .cursor/skills/notch-toast
 ```
 
-The full guidance is available at [agents.md](https://notch.devsethi.me/agents.md).
+The full guidance is available at [agents.md](https://notch.andidelouise.id/agents.md).
 
 ## Documentation and support
 
-- [Documentation](https://notch.devsethi.me/docs)
-- [Changelog](https://notch.devsethi.me/changelog)
-- [Report a bug or request a feature](https://github.com/Devsethi3/notch-toast/issues)
+- [Documentation](https://notch.andidelouise.id/docs)
+- [Changelog](https://notch.andidelouise.id/changelog)
+- [Report a bug or request a feature](https://github.com/andi-nugroho/notch-toast/issues)
 - [Security policy](./SECURITY.md)
 
 ## Development
@@ -245,7 +245,7 @@ The full guidance is available at [agents.md](https://notch.devsethi.me/agents.m
 ### Run the project
 
 ```bash
-git clone https://github.com/Devsethi3/notch-toast.git
+git clone https://github.com/andi-nugroho/notch-toast.git
 cd notch-toast
 pnpm install
 pnpm dev
@@ -281,13 +281,13 @@ Please also follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ### Fork workflow
 
-1. Fork [Devsethi3/notch-toast](https://github.com/Devsethi3/notch-toast) on GitHub.
+1. Fork [andi-nugroho/notch-toast](https://github.com/andi-nugroho/notch-toast) on GitHub.
 2. Clone your fork and configure the canonical repository as `upstream`:
 
    ```bash
    git clone https://github.com/YOUR-USERNAME/notch-toast.git
    cd notch-toast
-   git remote add upstream https://github.com/Devsethi3/notch-toast.git
+   git remote add upstream https://github.com/andi-nugroho/notch-toast.git
    git fetch upstream
    ```
 
@@ -301,5 +301,5 @@ notch-toast contributors.
 
 ## Author
 
-Created and maintained by [Dev Sethi](https://devsethi.site). Follow updates on
-[X](https://x.com/imsethidev).
+Created and maintained by [Andi Nugroho](andidelouise.id). Follow updates on
+[X](https://x.com).

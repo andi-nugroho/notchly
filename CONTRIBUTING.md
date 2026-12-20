@@ -8,7 +8,7 @@ project spaces.
 
 ## Before you start
 
-- Search existing [issues](https://github.com/Devsethi3/notch-toast/issues) and
+- Search existing [issues](https://github.com/andi-nugroho/notch-toast/issues) and
   pull requests to avoid duplicate work.
 - Open an issue before beginning a large feature, API change, or visual redesign
   so the direction can be agreed on first.
@@ -31,7 +31,7 @@ pnpm dev
 Configure the original repository once after cloning:
 
 ```bash
-git remote add upstream https://github.com/Devsethi3/notch-toast.git
+git remote add upstream https://github.com/andi-nugroho/notch-toast.git
 git fetch upstream
 ```
 

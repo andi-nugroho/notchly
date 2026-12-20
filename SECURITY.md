@@ -13,7 +13,7 @@ Security fixes are applied to the latest published version of `notch-toast`.
 
 Please do not open public GitHub issues for suspected security vulnerabilities.
 Instead, contact the maintainer through the
-[Dev Sethi GitHub profile](https://github.com/Devsethi3) with a clear
+[Andi Nugroho GitHub profile](https://github.com/andi-nugroho) with a clear
 description, affected version, reproduction steps, and potential impact.
 
 You can expect an acknowledgement within 7 days. After the report is reviewed,

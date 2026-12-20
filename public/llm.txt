@@ -2,12 +2,12 @@
 
 > An open-source React toast library with smooth notch and floating notifications.
 
-- Website: https://notch.devsethi.me
-- Documentation: https://notch.devsethi.me/docs
-- Changelog: https://notch.devsethi.me/changelog
+- Website: https://notch.andidelouise.id
+- Documentation: https://notch.andidelouise.id/docs
+- Changelog: https://notch.andidelouise.id/changelog
 - Package: https://www.npmjs.com/package/notch-toast
-- Source: https://github.com/Devsethi3/notch-toast
-- Author: Dev Sethi (https://devsethi.site)
+- Source: https://github.com/andi-nugroho/notch-toast
+- Author: Andi Nugroho (andidelouise.id)
 
 ## Installation
 
@@ -19,4 +19,4 @@ Mount `NotchToaster` once in the application layout, import `notch-toast/styles.
 
 ## More guidance
 
-Read https://notch.devsethi.me/agents.md for coding-agent installation and usage guidance. The shadcn registry component is available at https://notch.devsethi.me/r/notch-toaster.json.
+Read https://notch.andidelouise.id/agents.md for coding-agent installation and usage guidance. The shadcn registry component is available at https://notch.andidelouise.id/r/notch-toaster.json.

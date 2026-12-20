@@ -16,7 +16,7 @@ const socialLinks = [
     icon: <XIcon />,
   },
   {
-    href: "https://github.com/Devsethi3/notch-toast",
+    href: "https://github.com/andi-nugroho/notch-toast",
     label: "Github",
     icon: <GithubIcon />,
   },
@@ -76,7 +76,7 @@ export function Footer() {
               alt="dev"
               className="size-4 rounded-full"
               height="auto"
-              src="https://github.com/devsethi3.png"
+              src="https://github.com/andi-nugroho.png"
               width="auto"
             />
             Dev

@@ -152,7 +152,7 @@ const shadcnUsage = [
   'notchToast.success("Saved!")',
 ].join("\n")
 
-const skillsInstall = "npx skills add Devsethi3/notch-toast"
+const skillsInstall = "npx skills add andi-nugroho/notch-toast"
 
 const directSkillInstall = [
   "npx notch-toast add-skill            # -> .claude/skills/notch-toast/SKILL.md",

@@ -10,7 +10,7 @@ import { CopyButton } from "@/components/code-block/copy-button"
 import { REGISTRY_URL } from "@/lib/site"
 
 const shadcnCommand = `npx shadcn@latest add ${REGISTRY_URL}`
-const skillsCommand = "npx skills add Devsethi3/notch-toast"
+const skillsCommand = "npx skills add andi-nugroho/notch-toast"
 const directSkillCommand = `npx notch-toast add-skill            # -> .claude/skills/notch-toast/SKILL.md
 npx notch-toast add-skill --agents   # also adds an AGENTS.md pointer
 npx notch-toast add-skill --dir .cursor/skills/notch-toast`
