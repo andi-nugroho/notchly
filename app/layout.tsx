@@ -105,8 +105,8 @@ const structuredData = {
   author: {
     "@type": "Person",
     name: "Andi Nugroho",
-    url: "andidelouise.id",
-    sameAs: ["https://x.com/"],
+    url: "https://andidelouise.id",
+    sameAs: ["https://x.com/", "https://github.com/andi-nugroho"],
   },
 }
 

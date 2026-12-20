@@ -259,18 +259,20 @@ pnpm lint            # Run ESLint
 pnpm test            # Run package unit tests
 pnpm test:package    # Run unit and consumer smoke tests
 pnpm build           # Create the production site build
-pnpm --filter ./packages/notchly run build
-pnpm --filter ./packages/notchly run pack:check
+pnpm pack:package    # Preview the npm tarball contents
+pnpm publish:package # Publish packages/notchly to npm (after signing in)
 ```
+
+See [PUBLISHING.md](./PUBLISHING.md) for the complete npm release checklist.
 
 ### Repository layout
 
 ```text
-app/                         Next.js marketing site, documentation, and metadata
-components/                  Site components and UI primitives
-packages/notchly/        Published React package, tests, CLI, and skill
-public/r/notchly-toaster.json  shadcn registry entry
-tests/                       Shared test configuration
+app/                          Next.js marketing site, documentation, and metadata
+components/                   Site components and UI primitives
+packages/notchly/             Published React package, tests, CLI, and skill
+public/r/notchly-toaster.json shadcn registry entry
+tests/                        Shared test configuration
 ```
 
 ## Contributing
@@ -301,5 +303,6 @@ Andi Nugroho.
 
 ## Author
 
-Created and maintained by [Andi Nugroho](andidelouise.id). Follow updates on
-[X](https://x.com).
+Created and maintained by [Andi Nugroho](https://andidelouise.id). Follow updates
+on [X](https://x.com/andinugroho) and
+[GitHub](https://github.com/andi-nugroho).

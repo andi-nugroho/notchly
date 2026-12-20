@@ -1,8 +1,9 @@
 {
-  "name": "notchly-site",
+  "name": "notchly",
   "version": "0.0.1",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +12,9 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:package": "pnpm --filter ./packages/notchly run test && pnpm --filter ./packages/notchly run test:consumer"
+    "test:package": "pnpm --filter ./packages/notchly run test && pnpm --filter ./packages/notchly run test:consumer",
+    "pack:package": "pnpm --filter ./packages/notchly run pack:check",
+    "publish:package": "pnpm --filter ./packages/notchly publish --access public --no-git-checks"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
